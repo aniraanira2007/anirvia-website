@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANIRVIA — Atelier Admin Dashboard</title>
+  <meta name="theme-color" content="#20252d">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2320252d'/%3E%3Cpath d='M16 48 L33 15 L48 48 M23 38 Q35 33 46 44' fill='none' stroke='%23e8d8cb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <!-- Login View -->
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <img src="/assets/logo.png" alt="ANIRVIA mark">
+      <h1 class="sans">ANIRVIA</h1>
+      <p class="login-sub">Atelier Administration</p>
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label class="sans" for="loginEmail">ADMIN EMAIL</label>
+          <input id="loginEmail" name="email" type="email" required value="admin@anirvia.com">
+        </div>
+        <div class="field">
+          <label class="sans" for="loginPassword">PASSWORD</label>
+          <input id="loginPassword" name="password" type="password" required value="anirvia-admin-2026">
+        </div>
+        <button type="submit" class="btn btn-primary sans" style="width:100%;margin-top:0.5rem">SIGN IN</button>
+        <div id="loginError" class="status-msg err"></div>
+      </form>
+      <div class="dev-hint">
+        Local dev credentials pre-filled (<code>.env</code>):<br>
+        <code>admin@anirvia.com</code> / <code>anirvia-admin-2026</code><br>
+        <a href="/" class="sans" style="display:inline-block;margin-top:0.8rem;font-size:0.62rem">&larr; RETURN TO STOREFRONT</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.png" alt="ANIRVIA">
+        <div>
+          <div class="sidebar-brand-title sans">ANIRVIA</div>
+          <div class="sidebar-brand-sub">Atelier Admin</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Admin sections">
+        <button type="button" class="side-btn sans active" data-tab="overview">
+          <span>OVERVIEW</span>
+        </button>
+        <button type="button" class="side-btn sans" data-tab="products">
+          <span>PRODUCTS</span>
+          <span class="side-badge" id="navProdCount">0</span>
+        </button>
+        <button type="button" class="side-btn sans" data-tab="orders">
+          <span>ORDERS</span>
+          <span class="side-badge" id="navOrderCount">0</span>
+        </button>
+        <button type="button" class="side-btn sans" data-tab="inquiries">
+          <span>INQUIRIES</span>
+          <span class="side-badge" id="navInqCount">0</span>
+        </button>
+        <button type="button" class="side-btn sans" data-tab="ai">
+          <span>AI ADVISOR</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="/" target="_blank" class="btn btn-muted btn-sm sans">VIEW STOREFRONT &nearr;</a>
+        <button type="button" id="logoutBtn" class="btn btn-muted btn-sm sans">SIGN OUT</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="page-header">
+        <h2 id="pageTitle" class="sans">OVERVIEW</h2>
+        <div style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap">
+          <span id="adminAiBadge" class="provider-pill sans">AI: CHECKING</span>
+          <button type="button" id="newProductBtn" class="btn btn-primary btn-sm sans">+ NEW PIECE</button>
+        </div>
+      </header>
+
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-panel">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="split-grid">
+          <div class="panel">
+            <h3 class="panel-title sans">REVENUE BY COLLECTION</h3>
+            <div id="categoryBars"></div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title sans">LOW STOCK WATCH (&le; 5)</h3>
+            <div id="lowStockList"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title sans">RECENT ORDERS</h3>
+          <div class="table-wrap" style="border:none">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Client</th>
+                  <th>Destination</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Tab -->
+      <section id="tab-products" class="tab-panel hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Piece</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Sizes</th>
+                <th>Visibility</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section id="tab-orders" class="tab-panel hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Client &amp; Address</th>
+                <th>Pieces</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inquiries Tab -->
+      <section id="tab-inquiries" class="tab-panel hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Subject &amp; Message</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AI Advisor Tab -->
+      <section id="tab-ai" class="tab-panel hidden">
+        <div class="split-grid">
+          <div class="panel">
+            <h3 class="panel-title sans">ATELIER AI MERCHANDISING ADVISOR</h3>
+            <p style="color:var(--mute);margin-top:0">Ask about live revenue, low-stock replenishment, collection balance, or seasonal merchandising ideas—backed by your SQLite database.</p>
+            <div class="actions-row" style="margin-bottom:1rem">
+              <button type="button" class="btn btn-muted btn-sm sans ai-quick-btn" data-prompt="Give me an executive store summary with immediate priorities.">EXECUTIVE SUMMARY</button>
+              <button type="button" class="btn btn-muted btn-sm sans ai-quick-btn" data-prompt="Which pieces need restocking first and how should we bundle Essentials with Evening?">RESTOCK &amp; BUNDLES</button>
+            </div>
+            <form id="adminAiForm">
+              <div class="field">
+                <label class="sans" for="adminAiPrompt">YOUR QUESTION</label>
+                <textarea id="adminAiPrompt" rows="3" placeholder="Ask about inventory, revenue, pricing, or styling campaigns…" required></textarea>
+              </div>
+              <button type="submit" id="adminAiSendBtn" class="btn btn-primary sans">RUN AI ANALYSIS</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title sans">AI RESPONSE</h3>
+            <div id="adminAiOutput" class="ai-output">Run an executive summary or ask a question to query the AI Advisor.</div>
+            <p style="color:var(--mute);font-size:0.92rem;margin-bottom:0">
+              To switch from built-in Catalog AI to live Gemini or OpenAI responses, set <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code> in <code>.env</code> and restart the Node server.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Create/Edit Modal -->
+  <div id="productModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="productModalTitle" class="sans" style="margin:0;font-size:0.8rem">NEW PIECE</h3>
+        <button type="button" id="closeProdModalBtn" class="btn btn-muted btn-sm sans">CLOSE &times;</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="prodId">
+        <div class="form-2col">
+          <div class="field">
+            <label class="sans" for="prodName">NAME</label>
+            <input id="prodName" required placeholder="e.g. Cashmere Ribbed Cardigan">
+          </div>
+          <div class="field">
+            <label class="sans" for="prodCategory">CATEGORY</label>
+            <select id="prodCategory">
+              <option value="Essentials">Essentials</option>
+              <option value="Evening">Evening</option>
+              <option value="Objects">Objects</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="field">
+            <label class="sans" for="prodPrice">PRICE (USD)</label>
+            <input id="prodPrice" type="number" step="0.01" min="0" required placeholder="420">
+          </div>
+          <div class="field">
+            <label class="sans" for="prodStock">STOCK QTY</label>
+            <input id="prodStock" type="number" min="0" required value="10">
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="field">
+            <label class="sans" for="prodFabric">FABRIC</label>
+            <input id="prodFabric" placeholder="100% Scottish Cashmere">
+          </div>
+          <div class="field">
+            <label class="sans" for="prodColor">COLOR / TONE</label>
+            <input id="prodColor" placeholder="Slate Taupe">
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="field">
+            <label class="sans" for="prodSizes">SIZES (COMMA SEPARATED)</label>
+            <input id="prodSizes" value="XS, S, M, L">
+          </div>
+          <div class="field">
+            <label class="sans" for="prodImage">IMAGE URL</label>
+            <input id="prodImage" value="/assets/products/merino-knit.jpg">
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:0.4rem 0 0.5rem">
+          <span class="sans" style="font-size:0.62rem;color:var(--mute)">EDITORIAL COPY</span>
+          <button type="button" id="aiCopyBtn" class="btn btn-muted btn-sm sans">&#10022; AI WRITE DESCRIPTION</button>
+        </div>
+        <div class="field">
+          <label class="sans" for="prodDesc">DESCRIPTION</label>
+          <textarea id="prodDesc" rows="3" placeholder="Quiet editorial description…"></textarea>
+        </div>
+        <div class="field">
+          <label class="sans" for="prodCare">CARE NOTES</label>
+          <input id="prodCare" placeholder="Dry clean or hand wash cold…">
+        </div>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="prodFeatured" checked> Featured on storefront</label>
+          <label><input type="checkbox" id="prodActive" checked> Active (visible to clients)</label>
+        </div>
+        <div style="display:flex;gap:0.8rem;justify-content:flex-end">
+          <button type="button" id="cancelProdModalBtn" class="btn btn-muted sans">CANCEL</button>
+          <button type="submit" class="btn btn-primary sans">SAVE PIECE</button>
+        </div>
+        <div id="prodFormStatus" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

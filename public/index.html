@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ANIRVIA — Quiet Luxury Clothing Atelier</title>
+  <meta name="description" content="ANIRVIA is a quiet luxury clothing house. Essentials, Evening tailoring, and Objects crafted in natural fibers to age with grace.">
+  <meta name="theme-color" content="#20252d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ANIRVIA">
+  <meta property="og:description" content="Quiet things, chosen with care. Explore Essentials, Evening, and Objects.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2320252d'/%3E%3Cpath d='M16 48 L33 15 L48 48 M23 38 Q35 33 46 44' fill='none' stroke='%23e8d8cb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand-wordmark sans">ANIRVIA</a>
+      <nav class="nav-links sans" aria-label="Primary">
+        <a href="#about">ABOUT</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#stylist">AI STYLIST</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="nav-link-btn sans" id="openTrackBtn">TRACK</button>
+        <a href="/admin" class="nav-link-btn sans">ADMIN</a>
+        <button type="button" class="bag-btn sans" id="openBagBtn">BAG (<span id="bagCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="ANIRVIA Introduction">
+    <img class="hero-mark" width="330" height="225" src="/assets/logo.png" alt="ANIRVIA mark">
+    <h1 class="sans">ANIRVIA</h1>
+    <p class="hero-sub">Quiet things, chosen with care.</p>
+    <div class="hero-cta">
+      <a href="#collection" class="btn btn-primary sans">EXPLORE COLLECTION</a>
+      <a href="#stylist" class="btn btn-muted sans">AI PERSONAL STYLIST</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="about" class="section section-narrow">
+      <h2 class="section-label sans">ABOUT</h2>
+      <p class="about-lead">
+        ANIRVIA is a small clothing house for people who prefer less noise. Every garment is cut from honest natural fibers and selected for how it feels over time, not how loudly it announces itself.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <h3 class="sans">NOBLE FIBERS</h3>
+          <p>Italian merino, brushed cashmere, heavy mulberry silk, and vegetable-tanned calfskin.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="sans">SMALL BATCHES</h3>
+          <p>Numbered atelier runs designed to layer effortlessly across seasons.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="sans">QUIET FIT</h3>
+          <p>Unhurried architectural silhouettes tailored for movement and longevity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="section">
+      <h2 class="section-label sans">COLLECTION</h2>
+      <p class="section-intro">Live atelier inventory — select any piece for fabric notes, sizing, and private order.</p>
+
+      <div class="catalog-controls">
+        <div class="filter-tabs" role="tablist" aria-label="Filter collection">
+          <button type="button" class="filter-tab sans active" data-category="ALL">ALL</button>
+          <button type="button" class="filter-tab sans" data-category="Essentials">ESSENTIALS</button>
+          <button type="button" class="filter-tab sans" data-category="Evening">EVENING</button>
+          <button type="button" class="filter-tab sans" data-category="Objects">OBJECTS</button>
+        </div>
+        <input type="search" id="catalogSearch" class="search-input" placeholder="Search fabric, color, piece…" aria-label="Search collection">
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite">
+        <div class="empty-state">Loading atelier collection…</div>
+      </div>
+    </section>
+
+    <section id="stylist" class="section">
+      <h2 class="section-label sans">AI PERSONAL STYLIST</h2>
+      <p class="section-intro">Ask about occasions, tonal pairings, sizing, or garment care—grounded in our live catalog.</p>
+
+      <div class="stylist-box">
+        <div class="stylist-head">
+          <span class="stylist-head-title sans">ATELIER STYLING CONCIERGE</span>
+          <span class="provider-pill sans" id="aiProviderBadge">CONNECTING…</span>
+        </div>
+
+        <div id="stylistMessages" class="stylist-messages" aria-live="polite">
+          <div class="chat-msg assistant">
+            <span class="chat-role sans">ANIRVIA STYLIST</span>
+            <p class="chat-text">Welcome to ANIRVIA. Tell me the occasion, climate, or mood you are dressing for, and I will compose a quiet pairing from our current pieces.</p>
+          </div>
+        </div>
+
+        <div class="stylist-prompts">
+          <button type="button" class="prompt-chip" data-prompt="Compose an understated evening dinner look">Understated evening look</button>
+          <button type="button" class="prompt-chip" data-prompt="What essentials layer well for winter travel?">Winter travel layering</button>
+          <button type="button" class="prompt-chip" data-prompt="How should I choose my size for the overcoat and blazer?">Sizing &amp; fit guidance</button>
+          <button type="button" class="prompt-chip" data-prompt="Show me pieces under $400">Pieces under $400</button>
+        </div>
+
+        <form id="stylistForm" class="stylist-form">
+          <input type="text" id="stylistInput" placeholder="Ask about an occasion, fabric, or pairing…" autocomplete="off" required>
+          <button type="submit" class="sans" id="stylistSendBtn">ASK</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="section-label sans">CONTACT</h2>
+      <div class="contact-layout">
+        <div class="contact-direct">
+          <p>For private appointments, custom sleeve measurements, or archive requests, write directly to our atelier or leave a note.</p>
+          <a class="contact-email" href="mailto:hello@anirvia.com">hello@anirvia.com</a>
+          <p style="font-style:italic">Complimentary worldwide courier shipping on orders over $400.</p>
+        </div>
+
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="field">
+              <label class="sans" for="inqName">NAME</label>
+              <input id="inqName" name="name" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label class="sans" for="inqEmail">EMAIL</label>
+              <input id="inqEmail" name="email" type="email" required placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="field">
+            <label class="sans" for="inqSubject">SUBJECT</label>
+            <input id="inqSubject" name="subject" placeholder="Private fitting, sizing, or piece inquiry">
+          </div>
+          <div class="field">
+            <label class="sans" for="inqMessage">MESSAGE</label>
+            <textarea id="inqMessage" name="message" rows="4" required placeholder="Share how we can assist…"></textarea>
+          </div>
+          <button type="submit" class="btn sans">SEND INQUIRY</button>
+          <div id="inquiryStatus" class="form-status" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sans">
+    <div>&copy; 2026 ANIRVIA</div>
+    <div class="footer-links">
+      <a href="#collection">COLLECTION</a>
+      <a href="#stylist">AI STYLIST</a>
+      <a href="#contact">CONTACT</a>
+      <a href="/admin">ATELIER ADMIN</a>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="productModalOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="close-x" id="closeProductModal" aria-label="Close piece details">&times;</button>
+      <div class="product-modal-grid">
+        <div class="product-modal-img">
+          <img id="modalImg" src="" alt="">
+        </div>
+        <div class="product-modal-body">
+          <span id="modalCategory" class="product-cat sans"></span>
+          <h2 id="modalTitle"></h2>
+          <div id="modalPrice" class="modal-price"></div>
+          <p id="modalDesc" class="modal-desc"></p>
+          <div class="modal-specs">
+            <div><strong>Fabric:</strong> <span id="modalFabric"></span></div>
+            <div><strong>Tone:</strong> <span id="modalColor"></span></div>
+            <div><strong>Care:</strong> <span id="modalCare"></span></div>
+            <div><strong>Availability:</strong> <span id="modalStock"></span></div>
+          </div>
+          <div class="sans" style="font-size:0.64rem;color:var(--mute)">SELECT SIZE</div>
+          <div id="modalSizes" class="size-row"></div>
+          <button type="button" id="modalAddBtn" class="btn btn-primary sans">ADD TO BAG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div id="trackModalOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <div class="modal modal-sm">
+      <button type="button" class="close-x" id="closeTrackModal" aria-label="Close order tracker">&times;</button>
+      <h2 id="trackTitle" class="section-label sans" style="text-align:left;padding-left:0">TRACK AN ORDER</h2>
+      <p style="color:var(--mute);margin-top:0">Enter your ANIRVIA order number (for example, <code>ANV-2026-0101</code>).</p>
+      <form id="trackForm">
+        <div class="field">
+          <label class="sans" for="trackInput">ORDER NUMBER</label>
+          <input id="trackInput" placeholder="ANV-2026-0101" required>
+        </div>
+        <button type="submit" class="btn sans">CHECK STATUS</button>
+      </form>
+      <div id="trackResult" style="margin-top:1.3rem"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag & Checkout Drawer -->
+  <div id="bagDrawerOverlay" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 class="sans">YOUR BAG</h2>
+        <button type="button" class="nav-link-btn sans" id="closeBagBtn">CLOSE &times;</button>
+      </div>
+      <div id="bagBody" class="drawer-body"></div>
+      <div id="bagFoot" class="drawer-foot"></div>
+    </div>
+  </div>
+
+  <script src="/js/store.js"></script>
+</body>
+</html>
